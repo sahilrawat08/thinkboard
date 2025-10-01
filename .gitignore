@@ -1,0 +1,5 @@
+# Ignore node_modules in backend
+/backend/node_modules/
+
+# (Optional) Ignore node_modules in frontend if it exists later
+/frontend/node_modules/
