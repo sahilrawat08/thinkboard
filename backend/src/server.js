@@ -5,6 +5,7 @@ import connectDB  from "./config/db.js";
 import dotenv from "dotenv";
 import path from "path";
 import { fileURLToPath } from "url";
+import rateLimiter from "./middleware/rateLimiter.js";
 
 const app = express();
 
@@ -20,6 +21,7 @@ const PORT = process.env.PORT || 5001
 connectDB();
 // Middleware for JSON body parsing
 app.use(express.json());
+app.use(rateLimiter)
 
 // Routes
 app.use("/api/notes", notesRoutes);
