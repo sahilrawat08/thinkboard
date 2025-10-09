@@ -1,15 +1,22 @@
 // src/server.js
 import express from "express";
 import notesRoutes from "./Routes/notesRoutes.js";
-import { connectDB } from "./config/db.js";
+import connectDB  from "./config/db.js";
 import dotenv from "dotenv";
+import path from "path";
+import { fileURLToPath } from "url";
 
 const app = express();
 
-//dotenv
-dotenv.config()
+// Get directory name in ES module
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+//dotenv - look for .env in parent directory (backend folder)
+dotenv.config({ path: path.join(__dirname, '..', '.env') })
 
 const PORT = process.env.PORT || 5001
+
 connectDB();
 // Middleware for JSON body parsing
 app.use(express.json());
@@ -20,5 +27,3 @@ app.use("/api/notes", notesRoutes);
 app.listen(PORT, () => {
   console.log("Server running on",PORT);
 });
-
-//. mongodb+srv://rawatsahil1508:Fr7fynkYkS1JXRoX@cluster0.0byojrq.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
